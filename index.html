@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautiQ Spot - AI Agent Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #ffffff;
+        }
+
+        .ai-agent-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .neon-glow {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff6b6b, #667eea, #764ba2, #f093fb);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: neonPulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonPulse {
+            0% { opacity: 0.2; }
+            100% { opacity: 0.4; }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, #ff6b6b, #667eea);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .business-name {
+            font-size: 2.5em;
+            font-weight: 300;
+            background: linear-gradient(135deg, #ff6b6b, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            color: #8892b0;
+            font-size: 1em;
+            font-weight: 300;
+        }
+
+        .language-switcher {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #8892b0;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: rgba(102, 126, 234, 0.3);
+            color: #ffffff;
+            border-color: #667eea;
+        }
+
+        .data-grid {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .data-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .data-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        .data-item::before {
+            content: '▶';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff6b6b;
+            transition: left 0.3s ease;
+        }
+
+        .data-item:hover::before {
+            left: 10px;
+        }
+
+        .data-label {
+            font-size: 0.8em;
+            color: #8892b0;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .data-value {
+            font-size: 1em;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .instagram-link {
+            color: #e4405f;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instagram-link::after {
+            content: '↗';
+            font-size: 0.8em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .instagram-link:hover::after {
+            opacity: 1;
+        }
+
+        .contact-person {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(102, 126, 234, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .contact-label {
+            font-size: 0.9em;
+            color: #8892b0;
+            margin-bottom: 8px;
+        }
+
+        .contact-name {
+            font-size: 1.3em;
+            font-weight: 500;
+            background: linear-gradient(135deg, #ff6b6b, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature:hover {
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .feature-text {
+            font-size: 0.7em;
+            color: #8892b0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .scan-prompt {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8em;
+            color: #8892b0;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: particleFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translate(0, 0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(100px, -100px); }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(30, 30, 46, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #8892b0;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #ff6b6b;
+        }
+
+        .services-grid {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-name {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .service-price {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .booking-form {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #8892b0;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .form-group input, .form-group select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            color: #ffffff;
+            font-size: 1em;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Διόρθωση για το dropdown menu */
+        .form-group select option {
+            background: #1e1e2e;
+            color: #ffffff;
+            padding: 10px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ff6b6b, #667eea);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .save-contact-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .save-contact-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .save-contact-btn:hover {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div class="ai-agent-card">
+        <div class="neon-glow"></div>
+        <div class="particles" id="particles"></div>
+        
+        <div class="language-switcher">
+            <button class="lang-btn active" onclick="changeLanguage('el')">ΕΛ</button>
+            <button class="lang-btn" onclick="changeLanguage('en')">EN</button>
+        </div>
+        
+        <div class="header">
+            <div class="ai-badge" data-el="AI AGENT v2.0" data-en="AI AGENT v2.0">AI AGENT v2.0</div>
+            <h1 class="business-name">BeautiQ Spot</h1>
+            <div class="tagline" data-el="Intelligent Beauty Solutions" data-en="Intelligent Beauty Solutions">Intelligent Beauty Solutions</div>
+        </div>
+        
+        <div class="data-grid">
+            <div class="data-item" onclick="copyToClipboard('Οδός Πεντέλης 82, Μαρούσι 151 26')">
+                <div class="data-label" data-el="Location Data" data-en="Location Data">Location Data</div>
+                <div class="data-value">Οδός Πεντέλης 82, Μαρούσι 151 26</div>
+            </div>
+            
+            <div class="data-item" onclick="copyToClipboard('2130482929')">
+                <div class="data-label" data-el="Communication Protocol" data-en="Communication Protocol">Communication Protocol</div>
+                <div class="data-value">2130482929</div>
+            </div>
+            
+            <div class="data-item" onclick="window.open('https://www.instagram.com/beautiq_spot/', '_blank')">
+                <div class="data-label" data-el="Social Interface" data-en="Social Interface">Social Interface</div>
+                <div class="data-value">
+                    <a href="https://www.instagram.com/beautiq_spot/" class="instagram-link">
+                        @beautiq_spot
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-person">
+            <div class="contact-label" data-el="Primary Contact Interface" data-en="Primary Contact Interface">Primary Contact Interface</div>
+            <div class="contact-name">ΣΤΡΑΒΟΛΑΙΜΟΥ ΕΛΕΝΗ</div>
+        </div>
+        
+        <div class="ai-features">
+            <div class="feature" onclick="openAutoBook()">
+                <span class="feature-icon">📅</span>
+                <div class="feature-text" data-el="Auto-Book" data-en="Auto-Book">Auto-Book</div>
+            </div>
+            <div class="feature" onclick="openNavigation()">
+                <span class="feature-icon">🧭</span>
+                <div class="feature-text" data-el="Navigate" data-en="Navigate">Navigate</div>
+            </div>
+            <div class="feature" onclick="openAIAssist()">
+                <span class="feature-icon">🤖</span>
+                <div class="feature-text" data-el="AI Assist" data-en="AI Assist">AI Assist</div>
+            </div>
+            <div class="feature" onclick="openSaveContact()">
+                <span class="feature-icon">📱</span>
+                <div class="feature-text" data-el="Save Contact" data-en="Save Contact">Save Contact</div>
+            </div>
+        </div>
+        
+        <div class="scan-prompt" id="scanPrompt" data-el="> Click data fields to copy information _" data-en="> Click data fields to copy information _">
+            > Click data fields to copy information _
+        </div>
+    </div>
+
+    <!-- Auto Book Modal -->
+    <div class="modal" id="autoBookModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('autoBookModal')">×</button>
+            <h2 style="color: #667eea; margin-bottom: 20px; text-align: center;" data-el="Auto-Book System" data-en="Auto-Book System">Auto-Book System</h2>
+            <form class="booking-form" onsubmit="sendEmail(event)">
+                <div class="form-group">
+                    <label for="customerName" data-el="Ονοματεπώνυμο" data-en="Full Name">Ονοματεπώνυμο</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone" data-el="Τηλέφωνο" data-en="Phone">Τηλέφωνο</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail" data-el="Email" data-en="Email">Email</label>
+                    <input type="email" id="customerEmail">
+                </div>
+                <div class="form-group">
+                    <label for="serviceType" data-el="Υπηρεσία" data-en="Service">Υπηρεσία</label>
+                    <select id="serviceType" required>
+                        <option value="" data-el="Επιλέξτε υπηρεσία" data-en="Select Service">Επιλέξτε υπηρεσία</option>
+                        <option value="manicure" data-el="Manicure - €20" data-en="Manicure - €20">Manicure - €20</option>
+                        <option value="pedicure" data-el="Pedicure - €25" data-en="Pedicure - €25">Pedicure - €25</option>
+                        <option value="gel-nails" data-el="Gel Nails - €35" data-en="Gel Nails - €35">Gel Nails - €35</option>
+                        <option value="nail-art" data-el="Nail Art - €15+" data-en="Nail Art - €15+">Nail Art - €15+</option>
+                        <option value="extensions" data-el="Nail Extensions - €45" data-en="Nail Extensions - €45">Nail Extensions - €45</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate" data-el="Ημερομηνία" data-en="Date">Ημερομηνία</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentTime" data-el="Ώρα" data-en="Time">Ώρα</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+                <button type="submit" class="submit-btn" data-el="Αποστολή Email Κράτησης" data-en="Send Booking Email">Αποστολή Email Κράτησης</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Assist Modal -->
+    <div class="modal" id="aiAssistModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('aiAssistModal')">×</button>
+            <h2 style="color: #667eea; margin-bottom: 20px; text-align: center;" data-el="AI Beauty Assistant" data-en="AI Beauty Assistant">AI Beauty Assistant</h2>
+
+            <h3 style="color: #8892b0; margin-bottom: 15px;" data-el="Υπηρεσίες & Τιμές:" data-en="Services & Prices:">Υπηρεσίες & Τιμές:</h3>
+            <div class="services-grid">
+                <div class="service-item">
+                    <span class="service-name" data-el="💅 Κλασικό Manicure" data-en="💅 Classic Manicure">💅 Κλασικό Manicure</span>
+                    <span class="service-price">€20</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name" data-el="🦶 Luxury Pedicure" data-en="🦶 Luxury Pedicure">🦶 Luxury Pedicure</span>
+                    <span class="service-price">€25</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name" data-el="✨ Gel Nails" data-en="✨ Gel Nails">✨ Gel Nails</span>
+                    <span class="service-price">€35</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name" data-el="🎨 Nail Art Design" data-en="🎨 Nail Art Design">🎨 Nail Art Design</span>
+                    <span class="service-price">€15+</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name" data-el="🔗 Nail Extensions" data-en="🔗 Nail Extensions">🔗 Nail Extensions</span>
+                    <span class="service-price">€45</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name" data-el="🧴 Spa Treatment" data-en="🧴 Spa Treatment">🧴 Spa Treatment</span>
+                    <span class="service-price">€30</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name" data-el="🌟 Full Package (Manicure + Pedicure)" data-en="🌟 Full Package (Manicure + Pedicure)">🌟 Full Package (Manicure + Pedicure)</span>
+                    <span class="service-price">€40</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name" data-el="💎 Premium Package (Gel + Nail Art)" data-en="💎 Premium Package (Gel + Nail Art)">💎 Premium Package (Gel + Nail Art)</span>
+                    <span class="service-price">€45</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; padding: 15px; background: rgba(102, 126, 234, 0.1); border-radius: 10px;">
+                <h4 style="color: #667eea; margin-bottom: 10px;" data-el="ℹ️ Πληροφορίες:" data-en="ℹ️ Information:">ℹ️ Πληροφορίες:</h4>
+                <p style="color: #ffffff; font-size: 0.9em;" data-el="• Διάρκεια υπηρεσιών: 45-90 λεπτά<br>• Ώρες λειτουργίας: Δευ-Παρ 9:00-20:00, Σαβ 9:00-18:00<br>• Δωρεάν καφές και αναψυκτικά<br>• Δωρεάν στάθμευση" data-en="• Service duration: 45-90 minutes<br>• Operating hours: Mon-Fri 9:00-20:00, Sat 9:00-18:00<br>• Free coffee & refreshments<br>• Free parking">
+                    • Διάρκεια υπηρεσιών: 45-90 λεπτά<br>
+                    • Ώρες λειτουργίας: Δευ-Παρ 9:00-20:00, Σαβ 9:00-18:00<br>
+                    • Δωρεάν καφές και αναψυκτικά<br>
+                    • Δωρεάν στάθμευση
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Contact Modal -->
+    <div class="modal" id="saveContactModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('saveContactModal')">×</button>
+            <h2 style="color: #667eea; margin-bottom: 20px; text-align: center;" data-el="Αποθήκευση Επαφής" data-en="Save Contact">Αποθήκευση Επαφής</h2>
+            
+            <div style="text-align: center; margin-bottom: 25px;">
+                <div style="font-size: 4em; margin-bottom: 15px;">👩‍💼</div>
+                <h3 style="color: #ffffff; margin-bottom: 10px;">BeautiQ Spot</h3>
+                <p style="color: #8892b0; margin-bottom: 5px;">ΣΤΡΑΒΟΛΑΙΜΟΥ ΕΛΕΝΗ</p>
+                <p style="color: #8892b0; margin-bottom: 5px;">2130482929</p>
+                <p style="color: #8892b0;">Οδός Πεντέλης 82, Μαρούσι</p>
+            </div>
+
+            <div class="save-contact-options">
+                <button class="save-contact-btn" onclick="saveContactAsVCF()">
+                    <div style="font-size: 1.2em;">📇</div>
+                    <div data-el="VCF File" data-en="VCF File">VCF File</div>
+                </button>
+                <button class="save-contact-btn" onclick="saveContactManual()">
+                    <div style="font-size: 1.2em;">📝</div>
+                    <div data-el="Οδηγίες" data-en="Instructions">Οδηγίες</div>
+                </button>
+            </div>
+
+            <div style="margin-top: 20px; padding: 15px; background: rgba(76, 175, 80, 0.1); border-radius: 10px;">
+                <h4 style="color: #4caf50; margin-bottom: 10px;" data-el="💡 Συμβουλή:" data-en="💡 Tip:">💡 Συμβουλή:</h4>
+                <p style="color: #ffffff; font-size: 0.9em;" data-el="Η αποθήκευση της επαφής σας επιτρέπει γρήγορη πρόσβαση στο BeautiQ Spot απευθείας από τη λίστα επαφών του τηλεφώνου σας." data-en="Saving the contact allows quick access to BeautiQ Spot directly from your phone's contact list.">
+                    Η αποθήκευση της επαφής σας επιτρέπει γρήγορη πρόσβαση στο BeautiQ Spot απευθείας από τη λίστα επαφών του τηλεφώνου σας.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLanguage = 'el';
+
+        // Language switching function
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-el]').forEach(element => {
+                const text = element.getAttribute(`data-${lang}`);
+                if (text) {
+                    element.textContent = text;
+                }
+            });
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.background = i % 2 === 0 ? '#667eea' : '#ff6b6b';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const prompt = document.getElementById('scanPrompt');
+                const originalText = prompt.getAttribute(`data-${currentLanguage}`);
+                prompt.textContent = currentLanguage === 'el' ? '> Data copied to clipboard ✓' : '> Data copied to clipboard ✓';
+                prompt.style.color = '#4ade80';
+                
+                setTimeout(() => {
+                    prompt.textContent = originalText;
+                    prompt.style.color = '#8892b0';
+                }, 2000);
+            });
+        }
+
+        // Modal functions
+        function openAutoBook() {
+            document.getElementById('autoBookModal').style.display = 'flex';
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').min = today;
+        }
+
+        function openNavigation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+                    const businessAddress = "Οδός Πεντέλης 82, Μαρούσι 151 26";
+                    const mapsUrl = `https://www.google.com/maps/dir/${userLat},${userLng}/${encodeURIComponent(businessAddress)}`;
+                    window.open(mapsUrl, '_blank');
+                }, function(error) {
+                    // If geolocation fails, open maps with just business address
+                    const businessAddress = "Οδός Πεντέλης 82, Μαρούσι 151 26";
+                    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessAddress)}`;
+                    window.open(mapsUrl, '_blank');
+                });
+            } else {
+                // Fallback if geolocation is not supported
+                const businessAddress = "Οδός Πεντέλης 82, Μαρούσι 151 26";
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessAddress)}`;
+                window.open(mapsUrl, '_blank');
+            }
+        }
+
+        function openAIAssist() {
+            document.getElementById('aiAssistModal').style.display = 'flex';
+        }
+
+        function openSaveContact() {
+            document.getElementById('saveContactModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Email sending function
+        function sendEmail(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const email = document.getElementById('customerEmail').value;
+            const service = document.getElementById('serviceType').value;
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+
+            const subject = `Κράτηση Ραντεβού - ${name}`;
+            const body = `Ονοματεπώνυμο: ${name}%0D%0AΤηλέφωνο: ${phone}%0D%0AEmail: ${email}%0D%0AΥπηρεσία: ${service}%0D%0AΗμερομηνία: ${date}%0D%0AΏρα: ${time}%0D%0A%0D%0Αυτόματη κράτηση από BeautiQ Spot AI Agent`;
+
+            const mailtoLink = `mailto:jveloudos@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+            
+            window.location.href = mailtoLink;
+            
+            // Show confirmation
+            setTimeout(() => {
+                alert(currentLanguage === 'el' 
+                    ? 'Το email ανοίχθηκε στο email client σας. Παρακαλώ στείλτε το για να ολοκληρωθεί η κράτηση.'
+                    : 'The email has opened in your email client. Please send it to complete the booking.');
+                closeModal('autoBookModal');
+            }, 1000);
+        }
+
+        // Save contact as VCF file
+        function saveContactAsVCF() {
+            const vcfData = `BEGIN:VCARD
+VERSION:3.0
+FN:BeautiQ Spot - ΣΤΡΑΒΟΛΑΙΜΟΥ ΕΛΕΝΗ
+ORG:BeautiQ Spot
+TEL;TYPE=WORK,VOICE:2130482929
+ADR;TYPE=WORK:;;Οδός Πεντέλης 82;Μαρούσι;;15126;Ελλάδα
+URL:https://www.instagram.com/beautiq_spot/
+EMAIL:info@beautiqspot.gr
+NOTE:Premium Beauty & Nails Salon
+END:VCARD`;
+
+            const blob = new Blob([vcfData], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'BeautiQ_Spot.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            // Show success message
+            setTimeout(() => {
+                alert(currentLanguage === 'el'
+                    ? 'Το αρχείο επαφής κατέβηκε. Ανοίξτε το για να προσθέσετε την επαφή στο τηλέφωνό σας.'
+                    : 'Contact file downloaded. Open it to add the contact to your phone.');
+            }, 500);
+        }
+
+        // Show manual save instructions
+        function saveContactManual() {
+            const instructions = currentLanguage === 'el'
+                ? '📱 Χειροκίνητη Αποθήκευση Επαφής:\n\n1. Ανοίξτε την εφαρμογή "Επαφές"\n2. Πατήστε "+" για νέα επαφή\n3. Ονομα: BeautiQ Spot - ΣΤΡΑΒΟΛΑΙΜΟΥ ΕΛΕΝΗ\n4. Τηλέφωνο: 2130482929\n5. Διεύθυνση: Οδός Πεντέλης 82, Μαρούσι\n6. Αποθηκεύστε'
+                : '📱 Manual Contact Save:\n\n1. Open "Contacts" app\n2. Tap "+" for new contact\n3. Name: BeautiQ Spot - ΣΤΡΑΒΟΛΑΙΜΟΥ ΕΛΕΝΗ\n4. Phone: 2130482929\n5. Address: Οδός Πεντέλης 82, Μαρούσι\n6. Save';
+
+            alert(instructions);
+        }
+
+        // Interactive typing effect for scan prompt
+        function typeWriter() {
+            const prompt = document.getElementById('scanPrompt');
+            const text = prompt.getAttribute(`data-${currentLanguage}`);
+            let i = 0;
+            
+            prompt.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    prompt.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setTimeout(typeWriter, 1000);
+        });
+
+        // Parallax effect for card
+        document.addEventListener('mousemove', (e) => {
+            const card = document.querySelector('.ai-agent-card');
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
